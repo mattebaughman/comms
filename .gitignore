@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+/state*/
+/scratch/
+/tests/random_teams/out/
+/CLAUDE.md
+/AGENTS.md

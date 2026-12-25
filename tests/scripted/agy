@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "$FAKEPY" "$(dirname "$0")/fake.py" agy "$@"

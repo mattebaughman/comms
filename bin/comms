@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+import os, sys
+if sys.version_info < (3, 12):      # macOS brings an old Python, and a short PATH finds that one first. This file must run with it too
+    import subprocess
+    def good(p):
+        try: return os.path.isfile(p) and os.access(p, os.X_OK) and subprocess.call([p, "-c", "import sys; sys.exit(sys.version_info < (3, 12))"], stderr=subprocess.DEVNULL) == 0
+        except OSError: return False
+    new = [os.path.join(d, n) for d in os.environ.get("PATH", "").split(":") + ["/opt/homebrew/bin", "/usr/local/bin"] for n in ["python3"] + ["python3.%d" % i for i in range(20, 11, -1)]]
+    for p in new:
+        if good(p): os.execv(p, [p, os.path.realpath(__file__)] + sys.argv[1:])
+    sys.exit("comms: Python 3.12 or newer is needed, and none was found in PATH, /opt/homebrew/bin or /usr/local/bin")
+import importlib.util
+pkg = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "comms")
+# Loaded by its path: a sandbox may let an agent read this folder and comms/, but not list the one above them.
+spec = importlib.util.spec_from_file_location("comms", os.path.join(pkg, "__init__.py"), submodule_search_locations=[pkg])
+sys.modules["comms"] = importlib.util.module_from_spec(spec); spec.loader.exec_module(sys.modules["comms"])
+from comms.cli import main
+sys.exit(main())
