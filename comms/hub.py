@@ -939,7 +939,7 @@ class Hub:
         if len(body) > s.conf("inline_chars"):
             h = hashlib.sha256(body.encode()).hexdigest(); p = self.home / "bodies" / f"{h[:16]}.txt"
             p.write_text(body); refs.insert(0, {"path": str(p), "sha256": h, "bytes": len(body.encode()), "what": "the full text of this message"})
-            body = body[:1200].rstrip() + f"\n… (cut here; the full text of {len(full)} characters is in the file below)"
+            body = body[:1200].rstrip() + f"\n… (cut here. The full text of {len(full)} characters is only in the file below. Open it, with your file tool or `cat`, before you act on this message. It is outside your folder, but you can normally read it, so try before you say that you cannot.)"
         with s.tx():
             m = s.add_message(thread=thread, reply_to=reply_to, sender=sender, dest=dest, kind=kind, mode=mode, topic=topic, auto=auto, hops=hops, created=t, typed=typed,
                               not_before=t + after, expires=t + after + expire if expire else None if list(rc.values()) == [self.human] else t + after + s.conf("expire"), max_wait=s.conf("max_wait") if max_wait is None else max_wait,
